@@ -13,7 +13,7 @@ const {
   updateUserStatus,
   deactivateOwnAccount
 
-} = require("../controllers/userController");
+} = require("../controllers/UserController");
 
 router.get(
 
