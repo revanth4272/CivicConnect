@@ -37,7 +37,7 @@ function AdminDashboard() {
       const API_URL =
         import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-      const res = await axios.get(`${API_URL}/api/admin/stats`, {
+      const res = await axios.get(`${API_URL}/admin/stats`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

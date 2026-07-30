@@ -23,7 +23,7 @@ function AnalyticsDashboard() {
         sessionStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:5000/api/admin/analytics",
+        "http://localhost:5000/admin/analytics",
         {
           headers: {
             Authorization: `Bearer ${token}`
