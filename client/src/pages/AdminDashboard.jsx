@@ -29,27 +29,25 @@ function AdminDashboard() {
   }, []);
 
   const fetchStats = async () => {
-    try {
-      const token =
-        localStorage.getItem("token") ||
-        sessionStorage.getItem("token");
+  try {
+    const token =
+      localStorage.getItem("token") ||
+      sessionStorage.getItem("token");
 
-     
+    const res = await api.get("/admin/stats", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
-      const res = await axios.get(`${API_URL}/admin/stats`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      setStats(res.data);
-    } catch (err) {
-      console.error(err);
-      toast.error(
-        err.response?.data?.message || "Something went wrong."
-      );
-    }
-  };
+    setStats(res.data);
+  } catch (err) {
+    console.error(err);
+    toast.error(
+      err.response?.data?.message || "Something went wrong."
+    );
+  }
+};
 
   if (!stats) {
     return (
