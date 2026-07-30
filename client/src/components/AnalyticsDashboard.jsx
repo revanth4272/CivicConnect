@@ -1,6 +1,7 @@
-import { useEffect, useState, memo } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+
+import api from "../api/api";
 
 import StatusChart from "./StatusChart";
 import MonthlyChart from "./MonthlyChart";
@@ -22,28 +23,16 @@ function AnalyticsDashboard() {
         localStorage.getItem("token") ||
         sessionStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:5000/admin/analytics",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+      const res = await api.get("/admin/analytics", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
       setAnalytics(res.data);
-    } catch(err){
-
-console.error(err);
-
-toast.error(
-
-err.response?.data?.message ||
-
-"Something went wrong."
-
-);
-
-}
+    } catch (err) {
+      console.error("Analytics Error:", err);
+    }
   };
 
   if (!analytics) {

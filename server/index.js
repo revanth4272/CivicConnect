@@ -48,7 +48,7 @@ app.use("/api/donations", donationRoutes);
 app.use("/api/donation-campaigns", donationCampaignRoutes);
 
 app.use("/api/admin", adminDashboardRoutes);
-app.use("/api/admin/analytics", adminAnalyticsRoutes);
+app.use("/api/admin", adminAnalyticsRoutes);
 
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/users", userRoutes);
