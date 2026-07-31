@@ -4,7 +4,7 @@ import {
   Cell,
   Tooltip,
   ResponsiveContainer,
-  Legend
+  Legend,
 } from "recharts";
 
 const COLORS = [
@@ -12,17 +12,14 @@ const COLORS = [
   "#22C55E", // Approved
   "#F59E0B", // In Progress
   "#EF4444", // Rejected
-  "#8B5CF6"  // Resolved
+  "#8B5CF6", // Resolved
 ];
 
 function StatusChart({ data }) {
   if (!data || Object.keys(data).length === 0) {
     return (
-      <div className="bg-white rounded-3xl border border-[#E6ECE3] shadow-sm p-5 md:p-8 lg:p-10shadow-lg p-5
-md:p-6 h-[420px] flex items-center justify-center">
-        <p className="text-sm
-md:text-base
-text-gray-500 text-lg">
+      <div className="bg-white rounded-3xl border border-[#E6ECE3] shadow-sm p-6 h-[420px] flex items-center justify-center">
+        <p className="text-gray-500">
           No complaint status data available.
         </p>
       </div>
@@ -34,24 +31,35 @@ text-gray-500 text-lg">
     approved: "Approved",
     in_progress: "In Progress",
     resolved: "Resolved",
-    rejected: "Rejected"
+    rejected: "Rejected",
   };
 
-  const chartData = Object.entries(data).map(([key, value]) => ({
-    name: labels[key] || key,
-    value
-  }));
+  // Remove 0-value slices
+  const chartData = Object.entries(data)
+    .map(([key, value]) => ({
+      name: labels[key] || key,
+      value,
+    }))
+    .filter((item) => item.value > 0);
+
+  if (chartData.length === 0) {
+    return (
+      <div className="bg-white rounded-3xl border border-[#E6ECE3] shadow-sm p-6 h-[420px] flex items-center justify-center">
+        <p className="text-gray-500">
+          No complaints available yet.
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E6ECE3] shadow-sm p-5 md:p-8 lg:p-10shadow-lg border border-[#E6ECE3] p-5
-md:p-6">
+    <div className="bg-white rounded-3xl border border-[#E6ECE3] shadow-sm p-6">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-[#2D3A2E]">
           Complaint Status
         </h2>
-        <p className="text-sm
-md:text-base
-text-gray-500 mt-1">
+
+        <p className="text-gray-500 mt-1">
           Distribution of complaints based on their current status.
         </p>
       </div>
@@ -62,19 +70,35 @@ text-gray-500 mt-1">
             data={chartData}
             dataKey="value"
             nameKey="name"
-            outerRadius={115}
-            innerRadius={55}
-            paddingAngle={3}
+            outerRadius={110}
+            innerRadius={60}
+            paddingAngle={4}
             label={({ name, percent }) =>
-              `${name} ${(percent * 100).toFixed(0)}%`
+              percent > 0
+                ? `${name} ${(percent * 100).toFixed(0)}%`
+                : ""
             }
+            labelLine={({ percent }) => percent > 0}
           >
             {chartData.map((entry, index) => (
-              <Cell key={index} fill={COLORS[index % COLORS.length]} />
+              <Cell
+                key={index}
+                fill={COLORS[index % COLORS.length]}
+              />
             ))}
           </Pie>
-          <Tooltip formatter={(value) => [`${value} Complaints`, "Count"]} />
-          <Legend verticalAlign="bottom" height={36} />
+
+          <Tooltip
+            formatter={(value) => [`${value} Complaints`, "Count"]}
+          />
+
+          <Legend
+            verticalAlign="bottom"
+            iconType="square"
+            wrapperStyle={{
+              paddingTop: "20px",
+            }}
+          />
         </PieChart>
       </ResponsiveContainer>
     </div>
