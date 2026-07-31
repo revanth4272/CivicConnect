@@ -1,68 +1,35 @@
-import axios from "axios";
-
-const API =
-`${import.meta.env.VITE_API_URL}/users`;
+import api from "./api";
 
 export const getUsers = async (search = "") => {
-
   const token =
-  localStorage.getItem("token") ||
-  sessionStorage.getItem("token");
+    localStorage.getItem("token") ||
+    sessionStorage.getItem("token");
 
-  const res = await axios.get(
+  const res = await api.get(`/users?search=${search}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
-    `${API}?search=${search}`,
+  return res.data;
+};
 
+export const updateUserStatus = async (id, status) => {
+  const token =
+    localStorage.getItem("token") ||
+    sessionStorage.getItem("token");
+
+  const res = await api.put(
+    `/users/${id}/status`,
     {
-
+      status,
+    },
+    {
       headers: {
-
-        Authorization:
-        `Bearer ${token}`
-
-      }
-
+        Authorization: `Bearer ${token}`,
+      },
     }
-
   );
 
   return res.data;
-
-};
-
-export const updateUserStatus = async (
-
-  id,
-
-  status
-
-) => {
-
-  const token =
-  localStorage.getItem("token") ||
-  sessionStorage.getItem("token");
-
-  await axios.put(
-
-    `${API}/${id}/status`,
-
-    {
-
-      status
-
-    },
-
-    {
-
-      headers:{
-
-        Authorization:
-        `Bearer ${token}`
-
-      }
-
-    }
-
-  );
-
 };
