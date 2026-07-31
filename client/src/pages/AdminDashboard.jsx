@@ -1,5 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from "react";
-import api from "../api/api";
+import api from "../services/api";
 import { Link } from "react-router-dom";
 import { toast } from "react-hot-toast"; // Added missing import used in catch block
 import Layout from "../components/Layout";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-import api from "../api/api";
+import api from "../services/api";
 
 import StatusChart from "./StatusChart";
 import MonthlyChart from "./MonthlyChart";
