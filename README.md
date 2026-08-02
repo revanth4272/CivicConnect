@@ -95,27 +95,6 @@ The application follows a modern client-server architecture using **React**, **E
          Supabase Storage
 ```
 
----
-
-# 📸 Screenshots
-
-## Login Page
-
-![Login](docs/images/login.png)
-
----
-
-## Citizen Dashboard
-
-![Dashboard](docs/images/dashboard.png)
-
----
-
-## Analytics Dashboard
-
-![Analytics](docs/images/analytics.png)
-
----
 
 # 🚀 Live Demo
 
